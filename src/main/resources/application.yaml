@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: hometask
+  datasource:
+    url: jdbc:h2:mem:jackpot;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    show-sql: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+
+jackpot:
+  seed:
+    # Fixed: 5% of every stake goes to the pool; flat 10% win chance.
+    - code: jackpot-fixed
+      initial-pool: "1000.00"
+      contribution:
+        type: FIXED
+        percentage: "5"
+      reward:
+        type: FIXED
+        chance: "10"
+    # Variable: contribution starts at 10% and eases toward a 1% floor as the pool
+    # grows (-0.0001 per pool unit); win chance starts at 1% and rises (+0.001 per
+    # pool unit), reaching a guaranteed 100% once the pool hits 20000.
+    - code: jackpot-variable
+      initial-pool: "5000.00"
+      contribution:
+        type: VARIABLE
+        percentage: "10"
+        min-percentage: "1"
+        decrease-rate: "0.0001"
+      reward:
+        type: VARIABLE
+        initial-chance: "1"
+        increase-rate: "0.001"
+        pool-limit: "20000"
